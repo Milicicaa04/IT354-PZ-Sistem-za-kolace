@@ -1,0 +1,240 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin123",
+      "email": "milica@poslasticarnica.rs",
+      "role": "admin",
+      "ime": "Milica",
+      "prezime": "Milić"
+    },
+    {
+      "id": "2",
+      "username": "kupac",
+      "password": "user123",
+      "email": "kupac@gmail.com",
+      "role": "user",
+      "ime": "Marko",
+      "prezime": "Marković"
+    },
+    {
+      "id": "1770127843236",
+      "role": "user",
+      "ime": "Micka",
+      "prezime": "Mickanovic",
+      "email": "micka@gmail.com",
+      "username": "micka",
+      "password": "mickamicka"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "naziv": "Čokoladna Fantazija",
+      "opis": "Intenzivan ukus crne čokolade sa mekanim središtem.",
+      "cena": 450,
+      "slika": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?q=80&w=500",
+      "sastojciIds": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "2",
+      "naziv": "Susam Brownie",
+      "opis": "Spoj tradicionalnog brownie-a i krckavog pečenog susama.",
+      "cena": 380,
+      "slika": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=500",
+      "sastojciIds": [
+        "1",
+        "2",
+        "4",
+        "1770127992106"
+      ]
+    },
+    {
+      "id": "3",
+      "naziv": "Domaći Keks",
+      "opis": "Hrskavi keks sa maslacem, idealan uz kafu.",
+      "cena": 250,
+      "slika": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=500",
+      "sastojciIds": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "4",
+      "naziv": "Tart sa Čokoladom",
+      "opis": "Prhko testo punjeno kremastim ganašom od crne čokolade.",
+      "cena": 550,
+      "slika": "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?q=80&w=500",
+      "sastojciIds": [
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "5",
+      "naziv": "Slatki Susam Štapić",
+      "opis": "Lagani desert od lisnatog testa bogato posut susamom.",
+      "cena": 180,
+      "slika": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=500",
+      "sastojciIds": [
+        "4",
+        "1770127992106"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "1",
+      "naziv": "Crna čokolada",
+      "gramaza": "50g",
+      "kalorije": 270
+    },
+    {
+      "id": "2",
+      "naziv": "Puter",
+      "gramaza": "20g",
+      "kalorije": 140
+    },
+    {
+      "id": "3",
+      "naziv": "Jaja",
+      "gramaza": "1 kom",
+      "kalorije": 70
+    },
+    {
+      "id": "4",
+      "naziv": "Brašno",
+      "gramaza": "40g",
+      "kalorije": 145
+    },
+    {
+      "naziv": "Susam",
+      "gramaza": "30",
+      "kalorije": 20,
+      "id": "1770127992106"
+    }
+  ],
+  "orders": [
+    {
+      "id": "bc2c",
+      "userId": "2",
+      "datum": "2026-02-02",
+      "stavke": [
+        {
+          "proizvodId": "1",
+          "naziv": "Čokoladna Fantazija",
+          "kolicina": 5
+        }
+      ],
+      "ukupnaCena": 2250,
+      "status": "U obradi"
+    },
+    {
+      "id": "fa3c",
+      "userId": "2",
+      "datum": "2026-02-02",
+      "stavke": [
+        {
+          "proizvodId": "1770058330094",
+          "naziv": "Tart",
+          "kolicina": 2
+        }
+      ],
+      "ukupnaCena": 13000,
+      "status": "U obradi"
+    },
+    {
+      "id": "182c",
+      "userId": "1",
+      "datum": "2026-02-02",
+      "stavke": [
+        {
+          "proizvodId": "1770058330094",
+          "naziv": "Tart",
+          "kolicina": 5
+        }
+      ],
+      "ukupnaCena": 32500,
+      "status": "U obradi"
+    },
+    {
+      "id": "6011",
+      "userId": "2",
+      "datum": "2026-02-02",
+      "stavke": [
+        {
+          "proizvodId": "1770058330094",
+          "naziv": "Tart",
+          "kolicina": 4
+        }
+      ],
+      "ukupnaCena": 26000,
+      "status": "U obradi"
+    },
+    {
+      "id": "d214",
+      "userId": "2",
+      "datum": "2026-02-03",
+      "stavke": [
+        {
+          "proizvodId": "1770058330094",
+          "naziv": "Tart",
+          "kolicina": 1
+        }
+      ],
+      "ukupnaCena": 6500,
+      "status": "U obradi"
+    },
+    {
+      "id": "1bfa",
+      "userId": "1770127843236",
+      "datum": "2026-02-03",
+      "stavke": [
+        {
+          "proizvodId": "1770058330094",
+          "naziv": "Tart",
+          "kolicina": 3
+        }
+      ],
+      "ukupnaCena": 19500,
+      "status": "U obradi"
+    },
+    {
+      "id": "9658",
+      "userId": "1770127843236",
+      "datum": "2026-02-03",
+      "stavke": [
+        {
+          "proizvodId": "1770127998833",
+          "naziv": "Cokoladna torta",
+          "kolicina": 3
+        }
+      ],
+      "ukupnaCena": 15000,
+      "status": "U obradi"
+    },
+    {
+      "id": "1a6d",
+      "userId": "2",
+      "datum": "2026-02-07",
+      "stavke": [
+        {
+          "proizvodId": "1",
+          "naziv": "Čokoladna Fantazija",
+          "kolicina": 1
+        }
+      ],
+      "ukupnaCena": 450,
+      "status": "U obradi"
+    }
+  ]
+}
