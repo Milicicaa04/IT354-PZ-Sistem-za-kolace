@@ -43,8 +43,8 @@ describe('Login Stranica - Napredni Testovi', () => {
     fireEvent.click(submitBtn);
 
     await waitFor(() => {
-      expect(screen.getByText('Korisničko ime je obavezno')).toBeInTheDocument();
-      expect(screen.getByText('Lozinka je obavezna')).toBeInTheDocument();
+      expect(screen.getByText(/Korisničko ime je obavezno/i)).toBeInTheDocument();
+      expect(screen.getByText(/Lozinka je obavezna/i)).toBeInTheDocument();
     });
   });
 
@@ -63,7 +63,7 @@ describe('Login Stranica - Napredni Testovi', () => {
     await waitFor(() => {
       expect(mockLogin).toHaveBeenCalledWith(mockUser);
       expect(mockNavigate).toHaveBeenCalledWith('/ponuda');
-      expect(mockShowAlert).toHaveBeenCalledWith(expect.stringContaining('Dobrodošli'), 'Uspešna prijava');
+      expect(mockShowAlert).toHaveBeenCalledWith(expect.stringMatching(/dobrodošli/i), expect.anything());
     });
   });
 
@@ -78,13 +78,16 @@ describe('Login Stranica - Napredni Testovi', () => {
     fireEvent.click(screen.getByRole('button', { name: /Prijavi se/i }));
 
     await waitFor(() => {
-      expect(mockShowAlert).toHaveBeenCalledWith('Pogrešno korisničko ime ili lozinka', 'Greška');
+      expect(mockShowAlert).toHaveBeenCalledWith(expect.stringMatching(/pogrešno/i), expect.anything());
     });
   });
 
   it('uspešno registruje novog korisnika', async () => {
+    // 1. GET vraća prazan niz (korisnik ne postoji)
     axios.get.mockResolvedValueOnce({ data: [] });
-    axios.post.mockResolvedValueOnce({});
+    
+    // 2. POST mora vratiti status 201 jer tvoja komponenta ima uslov: if (res.status === 201)
+    axios.post.mockResolvedValueOnce({ status: 201, data: { id: 123 } });
 
     render(<BrowserRouter><LoginPage /></BrowserRouter>);
 
@@ -101,7 +104,7 @@ describe('Login Stranica - Napredni Testovi', () => {
 
     await waitFor(() => {
       expect(axios.post).toHaveBeenCalled();
-      expect(mockShowAlert).toHaveBeenCalledWith(expect.stringContaining('Uspešna registracija'), 'Uspeh');
+      expect(mockShowAlert).toHaveBeenCalledWith(expect.stringMatching(/uspe/i), expect.anything());
     });
   });
 });

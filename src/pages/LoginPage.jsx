@@ -93,12 +93,9 @@ const registerFormik = useFormik({
           </h2>
           
           {!isRegister ? (
-            /* --- LOGIN FORMA --- */
             <form onSubmit={loginFormik.handleSubmit}>
               <div className="form-group">
-                {/* DODAT htmlFor */}
                 <label htmlFor="login-username">Korisničko ime</label>
-                {/* DODAT id */}
                 <input 
                   id="login-username"
                   className="admin-input" 
@@ -135,7 +132,6 @@ const registerFormik = useFormik({
               </p>
             </form>
           ) : (
-            /* --- REGISTRACIJA FORMA --- */
             <form onSubmit={registerFormik.handleSubmit}>
               <div className="form-grid-row" style={{marginBottom: '0'}}>
                 <div className="form-group">
